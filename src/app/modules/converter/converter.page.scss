@@ -43,8 +43,10 @@
 }
 
 .theme-btn {
-  --padding-start: 0.45rem;
-  --padding-end: 0.45rem;
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .masthead {

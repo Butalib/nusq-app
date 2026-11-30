@@ -10,6 +10,7 @@ export type TranslationKey =
   | 'headerNote'
   | 'langToggle'
   | 'langToggleTitle'
+  | 'headerActionsAria'
   | 'themeToggleTitle'
   | 'themeSheetTitle'
   | 'themeSystem'
