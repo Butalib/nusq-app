@@ -7,11 +7,36 @@
 
   <base href="/" />
 
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="msapplication-tap-highlight" content="no" />
   <meta name="theme-color" content="#0c6e5f" />
+  <script>
+    (function () {
+      try {
+        var pref = 'system';
+        var raw = localStorage.getItem('nusq-direction-tool-v2');
+        if (raw) {
+          var data = JSON.parse(raw);
+          if (data && (data.theme === 'light' || data.theme === 'dark' || data.theme === 'system')) {
+            pref = data.theme;
+          }
+        }
+        var dark =
+          pref === 'dark' ||
+          (pref === 'system' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('ion-palette-dark', dark);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-pref', pref);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-theme-pref', 'system');
+      }
+    })();
+  </script>
   <meta name="description"
     content="محوّل اتجاه النص من LTR إلى RTL مجانًا. أصلح النص العربي الملبّك مع الإنجليزي، عزل الكود والروابط، وعلامات يونيكود، ومعاينة Markdown." />
 

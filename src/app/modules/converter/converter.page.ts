@@ -1,7 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { ToastController } from '@ionic/angular/lazy';
+import { ActionSheetController, ToastController } from '@ionic/angular/lazy';
 import { addIcons } from 'ionicons';
-import { trashOutline } from 'ionicons/icons';
+import {
+  moonOutline,
+  sunnyOutline,
+  phonePortraitOutline,
+  trashOutline,
+} from 'ionicons/icons';
 import { BidiService } from '../../core/sevice/bidi.service';
 import {
   ConvertMode,
@@ -12,6 +17,10 @@ import { MarkdownService } from '../../core/sevice/markdown.service';
 import { I18nService } from '../../core/sevice/i18n/i18n.service';
 import { TranslationKey } from '../../core/sevice/i18n/i18n.types';
 import { SeoService } from '../../core/sevice/seo/seo.service';
+import {
+  ThemePreference,
+  ThemeService,
+} from '../../core/sevice/theme/theme.service';
 
 const STORAGE_KEY = 'nusq-direction-tool-v2';
 
@@ -26,7 +35,9 @@ export class ConverterPage implements OnInit {
   private readonly markdown = inject(MarkdownService);
   private readonly i18n = inject(I18nService);
   private readonly seo = inject(SeoService);
+  private readonly theme = inject(ThemeService);
   private readonly toastController = inject(ToastController);
+  private readonly actionSheetController = inject(ActionSheetController);
 
   inputText = '';
   outputText = '';
@@ -80,8 +91,17 @@ export class ConverterPage implements OnInit {
     ).format(value);
   }
 
+  get themeIcon(): string {
+    return this.theme.getResolved() === 'dark' ? 'sunny-outline' : 'moon-outline';
+  }
+
   constructor() {
-    addIcons({ trashOutline });
+    addIcons({
+      trashOutline,
+      moonOutline,
+      sunnyOutline,
+      phonePortraitOutline,
+    });
   }
 
   ngOnInit(): void {
@@ -127,6 +147,44 @@ export class ConverterPage implements OnInit {
     this.seo.sync();
     this.syncLangQuery();
     this.refresh();
+  }
+
+  async openThemeSheet(): Promise<void> {
+    const current = this.theme.getPreference();
+    const sheet = await this.actionSheetController.create({
+      header: this.t('themeSheetTitle'),
+      buttons: [
+        {
+          text: this.t('themeSystem'),
+          icon: 'phone-portrait-outline',
+          role: current === 'system' ? 'selected' : undefined,
+          handler: () => this.setTheme('system'),
+        },
+        {
+          text: this.t('themeLight'),
+          icon: 'sunny-outline',
+          role: current === 'light' ? 'selected' : undefined,
+          handler: () => this.setTheme('light'),
+        },
+        {
+          text: this.t('themeDark'),
+          icon: 'moon-outline',
+          role: current === 'dark' ? 'selected' : undefined,
+          handler: () => this.setTheme('dark'),
+        },
+        {
+          text: this.t('themeCancel'),
+          role: 'cancel',
+        },
+      ],
+    });
+    await sheet.present();
+  }
+
+  private setTheme(pref: ThemePreference): void {
+    this.theme.setPreference(pref);
+    this.seo.sync();
+    this.persist();
   }
 
   async clearAll(): Promise<void> {
@@ -220,6 +278,7 @@ export class ConverterPage implements OnInit {
           isolateMixed: this.isolateMixed,
           view: this.view,
           locale: this.i18n.getLocale(),
+          theme: this.theme.getPreference(),
         })
       );
     } catch {

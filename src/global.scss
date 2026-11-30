@@ -13,15 +13,15 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/* Light brand theme only (matches vanilla nusq) */
-/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+/* Class-based Ionic dark palette; preference controlled by ThemeService */
+@import "@ionic/angular/css/palettes/dark.class.css";
 
 body {
   font-family: var(--nusq-font);
   background:
-    radial-gradient(900px 420px at 100% -8%, rgba(12, 110, 95, 0.1), transparent 58%),
-    radial-gradient(720px 380px at -8% 100%, rgba(20, 34, 31, 0.05), transparent 52%),
-    linear-gradient(180deg, #e7eeea 0%, var(--nusq-paper) 38%, #eef2ef 100%);
+    radial-gradient(900px 420px at 100% -8%, var(--nusq-glow-accent), transparent 58%),
+    radial-gradient(720px 380px at -8% 100%, var(--nusq-glow-ink), transparent 52%),
+    linear-gradient(180deg, var(--nusq-body-top) 0%, var(--nusq-paper) 38%, var(--nusq-body-bottom) 100%);
   color: var(--nusq-ink);
 }
 
@@ -113,7 +113,7 @@ body {
 .md-preview code {
   font-family: var(--nusq-mono);
   font-size: 0.86em;
-  background: #e8efeb;
+  background: var(--nusq-code-bg);
   padding: 0.12em 0.4em;
   border-radius: 0.35rem;
   unicode-bidi: isolate;
@@ -164,12 +164,12 @@ body {
 }
 
 .md-table th {
-  background: #eef3f0;
+  background: var(--nusq-table-head);
   font-weight: 650;
 }
 
 .md-table tr:nth-child(even) td {
-  background: #fafcfb;
+  background: var(--nusq-table-zebra);
 }
 
 .md-img {

@@ -34,11 +34,17 @@
   }
 }
 
-.lang-btn {
+.lang-btn,
+.theme-btn {
   font-weight: 600;
   letter-spacing: 0.04em;
   min-width: 2.75rem;
   min-height: 2.75rem;
+}
+
+.theme-btn {
+  --padding-start: 0.45rem;
+  --padding-end: 0.45rem;
 }
 
 .masthead {
@@ -264,7 +270,7 @@
   gap: var(--nusq-space-4);
   padding: var(--nusq-space-4) var(--nusq-space-4) var(--nusq-space-5);
   border-top: 1px solid var(--nusq-line-soft);
-  background: #f7faf8;
+  background: var(--nusq-surface-muted);
 }
 
 .stats {

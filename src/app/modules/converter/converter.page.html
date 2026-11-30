@@ -8,6 +8,16 @@
     </ion-title>
     <ion-buttons slot="end">
       <ion-button
+        class="theme-btn"
+        fill="clear"
+        color="light"
+        [attr.aria-label]="t('themeToggleTitle')"
+        [title]="t('themeToggleTitle')"
+        (click)="openThemeSheet()"
+      >
+        <ion-icon [name]="themeIcon" slot="icon-only" aria-hidden="true"></ion-icon>
+      </ion-button>
+      <ion-button
         class="lang-btn"
         fill="clear"
         color="light"
@@ -206,7 +216,7 @@
       <ion-accordion-group class="faq-group">
         @for (item of faqKeys; track item.q) {
           <ion-accordion [value]="item.q">
-            <ion-item slot="header" color="light">
+            <ion-item slot="header">
               <ion-label>{{ t(item.q) }}</ion-label>
             </ion-item>
             <div class="ion-padding faq-body" slot="content">

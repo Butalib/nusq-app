@@ -24,8 +24,16 @@ export class SeoService {
     );
     this.setMeta('name', 'googlebot', 'index, follow');
     this.setMeta('name', 'author', locale === 'en' ? 'nusq' : 'نُسق');
-    this.setMeta('name', 'theme-color', '#0c6e5f');
-    this.setMeta('name', 'color-scheme', 'light');
+    const resolvedTheme =
+      document.documentElement.getAttribute('data-theme') === 'dark'
+        ? 'dark'
+        : 'light';
+    this.setMeta(
+      'name',
+      'theme-color',
+      resolvedTheme === 'dark' ? '#121a18' : '#0c6e5f'
+    );
+    this.setMeta('name', 'color-scheme', 'light dark');
     this.setMeta('name', 'application-name', locale === 'en' ? 'nusq' : 'نُسق');
     this.setMeta(
       'name',
