@@ -1,0 +1,229 @@
+<ion-header [translucent]="true" class="app-header">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="brand-title">
+        <strong>نُسق</strong>
+        <span>{{ t('brandTag') }}</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        class="lang-btn"
+        fill="clear"
+        color="light"
+        [attr.aria-label]="t('langToggleTitle')"
+        [title]="t('langToggleTitle')"
+        (click)="toggleLocale()"
+      >
+        {{ t('langToggle') }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="converter-content">
+  <div class="page">
+    <header class="masthead">
+      <p class="masthead-brand" aria-hidden="true">نُسق</p>
+      <p class="masthead-note">{{ t('headerNote') }}</p>
+    </header>
+
+    <section class="config" [attr.aria-label]="t('configAria')">
+      <div class="config-grid">
+        <div class="config-field">
+          <span class="config-label">{{ t('modeLabel') }}</span>
+          <ion-segment [value]="mode" (ionChange)="setMode($event.detail.value)">
+            <ion-segment-button value="auto">
+              <ion-label>{{ t('modeAuto') }}</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="force-reverse">
+              <ion-label>{{ t('modeForce') }}</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+
+        <div class="config-field">
+          <span class="config-label">{{ t('targetLabel') }}</span>
+          <ion-segment [value]="target" (ionChange)="setTarget($event.detail.value)">
+            <ion-segment-button value="ltr">
+              <ion-label>LTR</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="rtl">
+              <ion-label>RTL</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="auto">
+              <ion-label>Auto</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+      </div>
+
+      <div class="config-field marks-field">
+        <ion-label class="config-label" position="stacked">{{ t('marksLabel') }}</ion-label>
+        <ion-select
+          interface="popover"
+          [value]="marks"
+          (ionChange)="marks = $any($event.detail.value); onMarksChange()"
+        >
+          @for (key of markKeys; track key) {
+            <ion-select-option [value]="key">{{ markLabel(key) }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+
+      <div class="toggle-row">
+        <ion-toggle [(ngModel)]="perLine" (ionChange)="onToggleChange()">
+          {{ t('perLine') }}
+        </ion-toggle>
+        <ion-toggle [(ngModel)]="isolateMixed" (ionChange)="onToggleChange()">
+          {{ t('isolateMixed') }}
+        </ion-toggle>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>{{ t('inputTitle') }}</h2>
+          <ion-button
+            fill="clear"
+            size="small"
+            color="medium"
+            class="icon-action"
+            [attr.aria-label]="t('clearTitle')"
+            (click)="clearAll()"
+          >
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+        <ion-textarea
+          class="editor editor-input"
+          [dir]="inputDirection"
+          [placeholder]="t('inputPlaceholder')"
+          [autoGrow]="false"
+          [rows]="12"
+          [(ngModel)]="inputText"
+          (ionInput)="onInputChange()"
+        ></ion-textarea>
+      </section>
+
+      <section class="panel panel-output">
+        <div class="panel-head">
+          <h2>{{ t('outputTitle') }}</h2>
+          <ion-segment
+            class="view-tabs"
+            [value]="view"
+            [attr.aria-label]="t('viewAria')"
+            (ionChange)="setView($event.detail.value)"
+          >
+            <ion-segment-button value="preview">
+              <ion-label>{{ t('viewPreview') }}</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="raw">
+              <ion-label>{{ t('viewRaw') }}</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+
+        @if (view === 'preview') {
+          <article
+            class="md-preview"
+            [dir]="outputDirection"
+            [innerHTML]="previewHtml | trustedHtml"
+            aria-live="polite"
+          ></article>
+        } @else {
+          <ion-textarea
+            class="editor editor-output"
+            [dir]="outputDirection"
+            [value]="outputText"
+            [autoGrow]="true"
+            [rows]="8"
+            [readonly]="true"
+          ></ion-textarea>
+        }
+
+        <div class="panel-foot" [attr.aria-label]="t('statsAria')">
+          <div class="stats">
+            <span class="stat">
+              <strong>{{ formatNumber(stats.ltr) }}</strong>
+              <em>LTR</em>
+            </span>
+            <span class="stat">
+              <strong>{{ formatNumber(stats.rtl) }}</strong>
+              <em>RTL</em>
+            </span>
+            <span class="stat">
+              <strong>{{ formatNumber(stats.neutral) }}</strong>
+              <em>{{ t('statNeutral') }}</em>
+            </span>
+            <span class="stat">
+              <em>{{ t('statDetected') }}</em>
+              <strong>{{ (stats.detected || '—').toUpperCase() }}</strong>
+            </span>
+            <span class="stat">
+              <em>{{ t('statChars') }}</em>
+              <strong>{{ formatNumber(stats.total) }}</strong>
+            </span>
+            <span class="dir-badge">{{ outputDirection.toUpperCase() }}</span>
+          </div>
+          <div class="actions">
+            <ion-button fill="outline" color="primary" (click)="swapPanels()">
+              {{ t('swap') }}
+            </ion-button>
+            <ion-button fill="outline" color="primary" (click)="saveFile()">
+              {{ t('save') }}
+            </ion-button>
+            <ion-button color="primary" (click)="copyOutput()">
+              {{ t('copy') }}
+            </ion-button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="seo-guide" aria-labelledby="seoGuideTitle">
+      <h2 id="seoGuideTitle">{{ t('seoGuideTitle') }}</h2>
+      <p class="seo-lead">{{ t('seoGuideLead') }}</p>
+
+      <div class="seo-grid">
+        @for (feature of featureKeys; track feature.title) {
+          <article>
+            <h3>{{ t(feature.title) }}</h3>
+            <p>{{ t(feature.body) }}</p>
+          </article>
+        }
+      </div>
+
+      <h3>{{ t('seoHowTitle') }}</h3>
+      <ol class="seo-steps">
+        <li>{{ t('seoHow1') }}</li>
+        <li>{{ t('seoHow2') }}</li>
+        <li>{{ t('seoHow3') }}</li>
+      </ol>
+
+      <h3 id="faq">{{ t('seoFaqTitle') }}</h3>
+      <ion-accordion-group class="faq-group">
+        @for (item of faqKeys; track item.q) {
+          <ion-accordion [value]="item.q">
+            <ion-item slot="header" color="light">
+              <ion-label>{{ t(item.q) }}</ion-label>
+            </ion-item>
+            <div class="ion-padding faq-body" slot="content">
+              <p>{{ t(item.a) }}</p>
+            </div>
+          </ion-accordion>
+        }
+      </ion-accordion-group>
+    </section>
+
+    <footer class="site-footer">
+      <p>{{ t('footer') }}</p>
+      <p>
+        © {{ footerYear }} نُسق · {{ t('footerRights') }} ·
+        {{ t('footerDeveloped') }}
+        <a href="https://github.com/Butalib" target="_blank" rel="noopener">Butalib</a>
+      </p>
+    </footer>
+  </div>
+</ion-content>

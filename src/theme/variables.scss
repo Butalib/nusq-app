@@ -1,2 +1,53 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+:root {
+  /* Brand ink & paper */
+  --nusq-ink: #14221f;
+  --nusq-ink-soft: #3a4a45;
+  --nusq-muted: #5f6f69;
+  --nusq-paper: #f2f5f3;
+  --nusq-panel: #ffffff;
+  --nusq-line: #d2dbd6;
+  --nusq-line-soft: #e4ebe7;
+  --nusq-accent: #0c6e5f;
+  --nusq-accent-deep: #085247;
+  --nusq-accent-soft: #d8f0ea;
+  --nusq-accent-mist: rgba(12, 110, 95, 0.08);
+
+  /* Type */
+  --nusq-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --nusq-font: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+
+  /* Spacing scale (4px base) */
+  --nusq-space-1: 0.25rem;
+  --nusq-space-2: 0.5rem;
+  --nusq-space-3: 0.75rem;
+  --nusq-space-4: 1rem;
+  --nusq-space-5: 1.25rem;
+  --nusq-space-6: 1.5rem;
+  --nusq-space-8: 2rem;
+  --nusq-space-10: 2.5rem;
+  --nusq-space-12: 3rem;
+
+  /* Radii & elevation */
+  --nusq-radius-sm: 0.5rem;
+  --nusq-radius: 0.75rem;
+  --nusq-radius-lg: 1rem;
+  --nusq-shadow: 0 1px 2px rgba(20, 34, 31, 0.04), 0 8px 24px rgba(20, 34, 31, 0.06);
+  --nusq-shadow-soft: 0 1px 2px rgba(20, 34, 31, 0.03);
+
+  /* Focus */
+  --nusq-focus: 0 0 0 3px var(--nusq-accent-mist), 0 0 0 1px var(--nusq-accent);
+
+  /* Ionic bridge */
+  --ion-font-family: var(--nusq-font);
+  --ion-color-primary: #0c6e5f;
+  --ion-color-primary-rgb: 12, 110, 95;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0a6154;
+  --ion-color-primary-tint: #247d6f;
+
+  --ion-background-color: var(--nusq-paper);
+  --ion-text-color: var(--nusq-ink);
+  --ion-toolbar-background: var(--nusq-accent);
+  --ion-toolbar-color: #ffffff;
+}

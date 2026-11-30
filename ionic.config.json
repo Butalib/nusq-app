@@ -1,5 +1,7 @@
 {
-  "name": "nusuq",
-  "integrations": {},
+  "name": "nusq",
+  "integrations": {
+    "capacitor": {}
+  },
   "type": "angular"
 }
